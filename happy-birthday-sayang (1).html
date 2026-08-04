@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sayangg 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#FFE5EC;
+    --blush-2:#FFC2D1;
+    --pink:#FF6B9D;
+    --pink-deep:#C9184A;
+    --plum:#4A1942;
+    --paper:#FFF9F2;
+    --gold:#F4A6C1;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html,body{
+    height:100%;
+    font-family:'Quicksand', sans-serif;
+    background: linear-gradient(180deg, var(--blush) 0%, var(--blush-2) 100%);
+    color: var(--plum);
+    overflow-x:hidden;
+  }
+
+  .stage{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding: 24px;
+  }
+
+  /* ambient floating hearts */
+  .hearts{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+  }
+  .heart{
+    position:absolute;
+    bottom:-40px;
+    font-size: 20px;
+    opacity:.55;
+    animation: float-up linear infinite;
+    color: var(--pink);
+    user-select:none;
+  }
+  @keyframes float-up{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.6; }
+    90%{ opacity:.5; }
+    100%{ transform: translateY(-110vh) translateX(var(--drift, 20px)) rotate(25deg); opacity:0; }
+  }
+
+  /* HERO / envelope scene */
+  #hero{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap: 22px;
+  }
+
+  .eyebrow{
+    font-size: 15px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pink-deep);
+    font-weight:600;
+  }
+
+  .headline{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size: clamp(38px, 8vw, 70px);
+    color: var(--pink-deep);
+    line-height: 1.05;
+  }
+
+  .subline{
+    max-width: 420px;
+    font-size: 16px;
+    color: var(--plum);
+    opacity:.85;
+    line-height:1.6;
+  }
+
+  /* envelope */
+  .envelope-wrap{
+    margin-top: 10px;
+    cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .envelope{
+    position:relative;
+    width: 220px;
+    height: 150px;
+    background: var(--paper);
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(201,24,74,.18);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .envelope-wrap:hover .envelope{ transform: translateY(-6px) scale(1.02); }
+
+  .flap{
+    position:absolute;
+    top:0; left:0;
+    width:0; height:0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 90px solid var(--gold);
+    border-radius: 10px 10px 0 0;
+    transform-origin: top;
+    transition: transform .6s cubic-bezier(.6,-0.2,.2,1.4);
+    z-index:2;
+  }
+
+  .seal{
+    position:absolute;
+    top: 52px; left: 50%;
+    transform: translateX(-50%);
+    width: 46px; height:46px;
+    border-radius:50%;
+    background: var(--pink-deep);
+    display:flex; align-items:center; justify-content:center;
+    color:#fff;
+    font-family:'Caveat', cursive;
+    font-size: 22px;
+    z-index:3;
+    box-shadow: 0 4px 10px rgba(0,0,0,.15);
+  }
+
+  .envelope-body{
+    position:absolute;
+    inset:0;
+    border-radius:10px;
+    background: linear-gradient(180deg, var(--paper), #FFF0F5);
+    border: 1px solid #FBD2E1;
+  }
+
+  .cta-hint{
+    font-size:13px;
+    color: var(--pink-deep);
+    opacity:.8;
+    font-weight:600;
+  }
+
+  /* open state */
+  .envelope-wrap.opened .flap{
+    transform: rotateX(180deg);
+    z-index:1;
+  }
+  .envelope-wrap.opened .seal{ opacity:0; transition: opacity .2s; }
+  .envelope-wrap.opened{ pointer-events:none; }
+
+  #hero.hidden{
+    display:none;
+  }
+
+  /* LETTER SCENE */
+  #letter-scene{
+    display:none;
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width: 560px;
+    padding: 20px;
+  }
+  #letter-scene.show{ display:block; animation: rise .7s ease both; }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(24px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .letter-card{
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 38px 32px 32px;
+    box-shadow: 0 20px 50px rgba(201,24,74,.16);
+    position:relative;
+    border: 1px solid #FBD2E1;
+  }
+
+  .letter-card::before{
+    content:'';
+    position:absolute;
+    top:0; left:24px; right:24px;
+    height:6px;
+    background: repeating-linear-gradient(90deg, var(--pink) 0 14px, transparent 14px 24px);
+    border-radius: 0 0 6px 6px;
+  }
+
+  .to-line{
+    font-family:'Caveat', cursive;
+    font-size: 30px;
+    color: var(--pink-deep);
+    margin-bottom: 6px;
+  }
+
+  .letter-body p{
+    font-size: 16.5px;
+    line-height: 1.85;
+    color: var(--plum);
+    margin: 0 0 14px;
+    opacity:0;
+  }
+
+  .letter-body .fadein{
+    animation: fadein .7s ease forwards;
+  }
+
+  @keyframes fadein{
+    from{ opacity:0; transform: translateY(6px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .sign{
+    font-family:'Caveat', cursive;
+    font-size: 26px;
+    color: var(--pink-deep);
+    margin-top: 8px;
+  }
+
+  .close-heart{
+    display:flex;
+    justify-content:center;
+    margin-top: 22px;
+  }
+
+  .pulse{
+    font-size: 26px;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.18); }
+  }
+
+  /* tap-to-continue area under the letter */
+  .tap-area{
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1.5px dashed #F0A9C4;
+    text-align:center;
+    font-size: 14px;
+    font-weight:600;
+    color: var(--pink-deep);
+    cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .2s, transform .15s;
+  }
+  .tap-area:active{ transform: scale(.98); }
+  .tap-area:hover{ background: #FFF0F5; }
+  .tap-area.done{ display:none; }
+
+  .tap-dot{
+    display:inline-block;
+    animation: dotbounce 1.2s ease-in-out infinite;
+  }
+  .tap-dot:nth-child(2){ animation-delay:.15s; }
+  .tap-dot:nth-child(3){ animation-delay:.3s; }
+  @keyframes dotbounce{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-4px); }
+  }
+
+  /* gift / surprise section */
+  #gift-scene{
+    display:none;
+    text-align:center;
+    margin-top: 26px;
+  }
+  #gift-scene.show{ display:block; animation: rise .6s ease both; }
+
+  .gift-prompt{
+    font-size: 15px;
+    color: var(--pink-deep);
+    font-weight:600;
+    margin-bottom: 14px;
+  }
+
+  .gift-box{
+    width: 96px;
+    height: 84px;
+    margin: 0 auto;
+    position:relative;
+    cursor:pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .gift-lid{
+    position:absolute;
+    top:-16px; left:-6px;
+    width: 108px;
+    height: 26px;
+    background: var(--pink-deep);
+    border-radius: 6px;
+    transition: transform .5s cubic-bezier(.34,1.56,.64,1), opacity .4s;
+    z-index:2;
+  }
+  .gift-lid::after{
+    content:'';
+    position:absolute;
+    top:-14px; left:50%;
+    transform: translateX(-50%);
+    width: 14px; height: 40px;
+    background: var(--pink);
+  }
+
+  .gift-base{
+    position:absolute;
+    top:10px; left:0;
+    width:96px; height:74px;
+    background: var(--pink);
+    border-radius: 4px 4px 8px 8px;
+  }
+  .gift-base::after{
+    content:'';
+    position:absolute;
+    top:0; left:50%;
+    transform: translateX(-50%);
+    width: 14px; height:100%;
+    background: var(--pink-deep);
+  }
+
+  .gift-box.opened .gift-lid{
+    transform: translateY(-46px) rotate(-18deg);
+    opacity:0;
+  }
+
+  .surprise-msg{
+    display:none;
+    max-width: 420px;
+    margin: 18px auto 0;
+    background: var(--paper);
+    border: 1px solid #FBD2E1;
+    border-radius: 14px;
+    padding: 18px 20px;
+    font-size: 15.5px;
+    line-height:1.7;
+    color: var(--plum);
+  }
+  .surprise-msg.show{ display:block; animation: fadein .6s ease forwards; }
+
+  /* music toggle */
+  #music-toggle{
+    position:fixed;
+    top:18px; right:18px;
+    z-index:5;
+    width:46px; height:46px;
+    border-radius:50%;
+    border:none;
+    background: var(--paper);
+    box-shadow: 0 6px 16px rgba(201,24,74,.2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px;
+    cursor:pointer;
+    color: var(--pink-deep);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+
+  @media (max-width:480px){
+    .letter-card{ padding: 28px 20px 24px; }
+    .envelope{ width: 190px; height: 130px; }
+    .flap{ border-left-width:95px; border-right-width:95px; border-top-width:78px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<button id="music-toggle" aria-label="Nyalakan atau matikan musik" title="Musik">🔇</button>
+<audio id="bgm" loop preload="none">
+  <source src="" type="audio/mpeg">
+</audio>
+
+<div class="stage">
+
+  <div id="hero">
+    <div class="eyebrow">Untuk kamu</div>
+    <div class="headline">Happy Birthday,<br>Sayangg 🤍</div>
+    <p class="subline">Wishing you happiness, good health, and all ur dream come true.</p>
+
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Buka surat ulang tahun">
+      <div class="envelope">
+        <div class="envelope-body"></div>
+        <div class="flap"></div>
+        <div class="seal">S</div>
+      </div>
+    </div>
+    <div class="cta-hint">tap amplopnya buat buka suratnya ✨</div>
+  </div>
+
+  <div id="letter-scene">
+    <div class="letter-card">
+      <div class="to-line">Untuk bebb,</div>
+      <div class="letter-body" id="letter-body"></div>
+
+      <div class="tap-area" id="tap-area">
+        ketuk buat lanjut baca <span class="tap-dot">.</span><span class="tap-dot">.</span><span class="tap-dot">.</span>
+      </div>
+
+      <div class="close-heart" id="close-heart" style="display:none;"><span class="pulse">🤍</span></div>
+    </div>
+
+    <div id="gift-scene">
+      <div class="gift-prompt">eh tunggu, masih ada kado buat kamu 🎁</div>
+      <div class="gift-box" id="gift-box" role="button" tabindex="0" aria-label="Buka kado surprise">
+        <div class="gift-lid"></div>
+        <div class="gift-base"></div>
+      </div>
+      <div class="surprise-msg" id="surprise-msg">
+        Kado sebenernya bukan barang, tapi janji: aku bakal terus ada buat kamu, di hari baik maupun buruk. Selamat ulang tahun, bebb 🤍
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<script>
+  // ambient floating hearts
+  const heartsWrap = document.getElementById('hearts');
+  const heartChars = ['🤍','💗','✨'];
+  for(let i=0;i<18;i++){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+    h.style.left = Math.random()*100 + '%';
+    h.style.setProperty('--drift', (Math.random()*80-40) + 'px');
+    h.style.fontSize = (14 + Math.random()*14) + 'px';
+    h.style.animationDuration = (9 + Math.random()*8) + 's';
+    h.style.animationDelay = (Math.random()*10) + 's';
+    heartsWrap.appendChild(h);
+  }
+
+  // envelope open interaction
+  const envelope = document.getElementById('envelope');
+  const hero = document.getElementById('hero');
+  const letterScene = document.getElementById('letter-scene');
+  const letterBody = document.getElementById('letter-body');
+  const tapArea = document.getElementById('tap-area');
+  const closeHeart = document.getElementById('close-heart');
+  const giftScene = document.getElementById('gift-scene');
+  const giftBox = document.getElementById('gift-box');
+  const surpriseMsg = document.getElementById('surprise-msg');
+
+  const lines = [
+    "Happy Birthday sayanggg ✨",
+    "Today is all about you, and I hope your day is filled with love, happiness, laughter, and everything that makes you smile.",
+    "Makasih udah sabar ngadepin aku. Semoga tahun ini dan tahun-tahun berikutnya menjadi tahun terbaik untukmu.",
+    "No matter what happens, I'll always support you, whatever choice you make, as long as it's best for u bebb.",
+    "Happy Birthday once again.",
+    "I Love You 🤍"
+  ];
+  let lineIndex = 0;
+
+  function openEnvelope(){
+    if(envelope.classList.contains('opened')) return;
+    envelope.classList.add('opened');
+
+    fireConfetti();
+
+    setTimeout(() => {
+      hero.classList.add('hidden');
+      letterScene.classList.add('show');
+      revealNextLine();
+    }, 550);
+  }
+
+  function fireConfetti(){
+    const colors = ['#FF6B9D','#FFC2D1','#C9184A','#FFFFFF'];
+    if (typeof confetti === 'function'){
+      confetti({ particleCount: 90, spread: 75, startVelocity: 45, origin:{ y:.6 }, colors });
+      setTimeout(()=> confetti({ particleCount: 60, spread: 100, origin:{ y:.5 }, colors }), 250);
+    }
+  }
+
+  function revealNextLine(){
+    if(lineIndex >= lines.length) return;
+
+    const p = document.createElement('p');
+    p.textContent = lines[lineIndex];
+    if(lineIndex === lines.length - 1){ p.classList.add('sign'); }
+    p.className += ' fadein';
+    letterBody.appendChild(p);
+    lineIndex++;
+
+    if(lineIndex >= lines.length){
+      tapArea.classList.add('done');
+      closeHeart.style.display = 'flex';
+      setTimeout(() => { giftScene.classList.add('show'); }, 500);
+    }
+  }
+
+  tapArea.addEventListener('click', revealNextLine);
+
+  envelope.addEventListener('click', openEnvelope);
+  envelope.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openEnvelope(); }
+  });
+
+  // gift box surprise
+  function openGift(){
+    if(giftBox.classList.contains('opened')) return;
+    giftBox.classList.add('opened');
+    fireConfetti();
+    setTimeout(() => { surpriseMsg.classList.add('show'); }, 300);
+  }
+  giftBox.addEventListener('click', openGift);
+  giftBox.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openGift(); }
+  });
+
+  // music toggle (silent until you add your own audio file — see note below page)
+  const btn = document.getElementById('music-toggle');
+  const bgm = document.getElementById('bgm');
+  let playing = false;
+  btn.addEventListener('click', () => {
+    if(!bgm.src || bgm.src === window.location.href){
+      btn.textContent = '⚠️';
+      setTimeout(()=> btn.textContent = playing ? '🔊' : '🔇', 1200);
+      return;
+    }
+    if(playing){ bgm.pause(); btn.textContent = '🔇'; }
+    else { bgm.play().catch(()=>{}); btn.textContent = '🔊'; }
+    playing = !playing;
+  });
+</script>
+
+</body>
+</html>
